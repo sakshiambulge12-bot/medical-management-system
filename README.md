@@ -1,7 +1,9 @@
 # 🏥 Medical Management System
 
 ## About the Project
+## Live Demo
 
+[Click here to view the Medical Management System](https://sakshiambulge12-bot.github.io/medical-management-system/)
 A web-based Medical Management System developed to simplify and organize medical store management activities.
 
 ## Modules
