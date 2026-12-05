@@ -42,3 +42,19 @@ BE Information Technology
 ## Project Purpose
 
 Developed as an academic project to gain practical experience in frontend development, JavaScript and browser-based data management.
+## Project Screenshots
+
+### Dashboard
+![Dashboard](dashboard.png)
+
+### Customer Management
+![Customers](customers.png)
+
+### Medicine Management
+![Medicines](medicines.png)
+
+### Inventory Management
+![Inventory](inventory.png)
+
+### Pharmacist Management
+![Pharmacists](pharmacists.png)
