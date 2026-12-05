@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<!-- saved from url=(0061)file:///C:/Users/ambul/OneDrive/Desktop/ADBMS/Untitled-1.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <title>Mini Medical Management (local)</title>
+  <style>
+    /* Simple layout & basic styling */
+    :root { --primary:#007BFF; --muted:#f4f4f4; --card:#fff; --danger:#d9534f; }
+    body{font-family:Arial, Helvetica, sans-serif;background:var(--muted);margin:0;padding:20px;}
+    .app { max-width:980px;margin:0 auto; }
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+    h1{font-size:20px;margin:0;}
+    .tabs{display:flex;gap:8px;margin-bottom:10px;}
+    .tab-btn{padding:8px 12px;border-radius:8px;border:1px solid #ddd;background:white;cursor:pointer;}
+    .tab-btn.active{background:var(--primary);color:white;border-color:var(--primary);}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .card{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,0.06);}
+    label{display:block;font-size:13px;margin-top:8px;margin-bottom:6px;}
+    input, select, textarea{width:100%;padding:8px;border-radius:6px;border:1px solid #ccc;box-sizing:border-box;}
+    .inline {display:flex;gap:8px;align-items:center;}
+    button{padding:8px 12px;border-radius:8px;border:none;background:var(--primary);color:white;cursor:pointer;}
+    button.ghost{background:#eee;color:#333;}
+    button.danger{background:var(--danger);}
+    .hidden{display:none;}
+    .success{color:green;font-weight:600;margin-top:8px;}
+    table{width:100%;border-collapse:collapse;margin-top:8px;}
+    th,td{padding:8px;border-bottom:1px solid #eee;text-align:left;font-size:14px;}
+    small.note{color:#666}
+    .controls{display:flex;gap:8px;margin-top:10px;justify-content:flex-start;flex-wrap:wrap;}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Medical Management (LocalStorage demo)</h1>
+      <small class="note">Data saved in browser (localStorage)</small>
+    </header>
+
+    <!-- Tabs -->
+    <div class="tabs" id="tabs">
+      <button class="tab-btn active" data-target="customersSection">Customers</button>
+      <button class="tab-btn" data-target="medicinesSection">Medicines</button>
+      <button class="tab-btn" data-target="inventorySection">Inventory</button>
+      <button class="tab-btn" data-target="pharmacistsSection">Pharmacists</button>
+    </div>
+
+    <!-- Layout -->
+    <div class="grid">
+
+      <!-- LEFT COLUMN: Forms -->
+      <div>
+        <!-- Customers Form -->
+        <div id="customersSection" class="card section">
+          <h3>Manage Customers</h3>
+          <div id="custStartWrap" class="inline">
+            <button id="custStart" class="hidden">Enter Customer Information</button>
+          </div>
+
+          <form id="customerForm" class="hidden">
+            <label>Customer ID</label>
+            <input id="custId" required="" placeholder="CUST001">
+            <label>Name</label>
+            <input id="custName" required="" placeholder="Full name">
+            <label>Phone</label>
+            <input id="custPhone" required="" placeholder="Phone number">
+            <label>Email</label>
+            <input id="custEmail" type="email" required="" placeholder="you@domain.com">
+            <div class="controls">
+              <button type="submit">Save Customer</button>
+              <button type="button" id="custCancel" class="ghost">Cancel</button>
+            </div>
+          </form>
+
+          <p id="custSaved" class="success hidden">Customer saved ✓</p>
+
+          <div id="custActions" class="controls">
+            <button id="custShow" class="ghost">Show Data</button>
+            <button id="custNew" class="ghost">Enter New Data</button>
+          </div>
+
+        </div>
+
+        <!-- Medicines Form -->
+        <div id="medicinesSection" class="card section hidden">
+          <h3>Manage Medicines</h3>
+          <div id="medStartWrap" class="inline">
+            <button id="medStart" class="hidden">Add Medicine</button>
+          </div>
+
+          <form id="medicineForm" class="hidden">
+            <label>Medicine ID</label>
+            <input id="medId" required="" placeholder="MED001">
+            <label>Medicine Name</label>
+            <input id="medName" required="" placeholder="Paracetamol 500mg">
+            <label>Price per Unit</label>
+            <input id="medPrice" required="" type="number" step="0.01" placeholder="e.g., 12.50">
+            <label>Quantity</label>
+            <input id="medQuantity" required="" type="number" step="1" placeholder="e.g., 100">
+            <div class="controls">
+              <button type="submit">Save Medicine</button>
+              <button type="button" id="medCancel" class="ghost">Cancel</button>
+            </div>
+          </form>
+
+          <p id="medSaved" class="success hidden">Medicine saved ✓</p>
+
+          <div id="medActions" class="controls">
+            <button id="medShow" class="ghost">Show Data</button>
+            <button id="medNew" class="ghost">Add New Medicine</button>
+          </div>
+        </div>
+
+        <!-- Pharmacists Form -->
+        <div id="pharmacistsSection" class="card section hidden">
+          <h3>Manage Pharmacists</h3>
+          <div id="pharmStartWrap" class="inline">
+            <button id="pharmStart" class="hidden">Enter Pharmacist</button>
+          </div>
+
+          <form id="pharmacistForm" class="hidden">
+            <label>Pharmacist ID</label>
+            <input id="pharmId" required="" placeholder="PH001">
+            <label>Name</label>
+            <input id="pharmName" required="" placeholder="Name of pharmacist">
+            <label>Phone</label>
+            <input id="pharmPhone" required="" placeholder="Phone number">
+            <label>Address</label>
+            <textarea id="pharmAddress" placeholder="Address"></textarea>
+            <div class="controls">
+              <button type="submit">Save Pharmacist</button>
+              <button type="button" id="pharmCancel" class="ghost">Cancel</button>
+            </div>
+          </form>
+
+          <p id="pharmSaved" class="success hidden">Pharmacist saved ✓</p>
+
+          <div id="pharmActions" class="controls">
+            <button id="pharmShow" class="ghost">Show Data</button>
+            <button id="pharmNew" class="ghost">Enter New Data</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Inventory Form + Display panels -->
+      <div>
+        <!-- Inventory -->
+        <div id="inventorySection" class="card section hidden">
+          <h3>Manage Inventory</h3>
+          <div id="invStartWrap" class="inline">
+            <button id="invStart" class="hidden">Add to Inventory</button>
+          </div>
+
+          <form id="inventoryForm" class="">
+            <label>Inventory ID</label>
+            <input id="invId" required="" placeholder="INV001">
+            <label>Select Medicine</label>
+            <select id="invMedicine"><option value="907">paracetamol (907)</option><option value="28">paracatemol (28)</option></select>
+            <label>Quantity</label>
+            <input id="invQuantity" required="" type="number" step="1">
+            <div class="controls">
+              <button type="submit">Save Inventory</button>
+              <button type="button" id="invCancel" class="ghost">Cancel</button>
+            </div>
+          </form>
+
+          <p id="invSaved" class="success hidden">Inventory saved ✓</p>
+
+          <div id="invActions" class="controls hidden">
+            <button id="invShow" class="ghost">Show Data</button>
+            <button id="invNew" class="ghost">Enter New Inventory</button>
+          </div>
+        </div>
+
+        <!-- Data display area (common) -->
+        <div id="dataDisplay" class="card">
+          <h3>Data Viewer</h3>
+          <div id="displayContent"><table><thead><tr><th>#</th><th>Pharm ID</th><th>Name</th><th>Phone</th><th>Address</th><th>Actions</th></tr></thead><tbody><tr><td>1</td><td class="pharmId">566</td><td class="name">sagvbhj</td><td class="phone">875697456</td><td class="address">gdrsnbkjuyuitih</td><td><button class="danger">Delete</button></td></tr><tr><td>2</td><td class="pharmId">098</td><td class="name">amajsk</td><td class="phone">986784756</td><td class="address">akdjhjasdb</td><td><button class="danger">Delete</button></td></tr></tbody></table></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    /* ===== Helper functions for storage ===== */
+    function readStore(key) {
+      return JSON.parse(localStorage.getItem(key) || '[]');
+    }
+    function writeStore(key, arr) {
+      localStorage.setItem(key, JSON.stringify(arr));
+    }
+    function clearElement(el) { el.innerHTML = ''; }
+
+    /* ===== Keys used in localStorage ===== */
+    const KS = {
+      CUSTOMERS: 'customers',
+      MEDICINES: 'medicines',
+      INVENTORY: 'inventory',
+      PHARMACISTS: 'pharmacists'
+    };
+
+    /* ===== Basic tab switching ===== */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        // show/hide sections
+        document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+        const target = document.getElementById(btn.dataset.target);
+        if (target) target.classList.remove('hidden');
+      });
+    });
+
+    /* ===== Populate medicine select for inventory ===== */
+    function populateMedicineOptions() {
+      const sel = document.getElementById('invMedicine');
+      const meds = readStore(KS.MEDICINES);
+      sel.innerHTML = '';
+      if (meds.length === 0) {
+        const opt = document.createElement('option');
+        opt.text = 'No medicines available — add medicine first';
+        opt.value = '';
+        sel.appendChild(opt);
+        sel.disabled = true;
+      } else {
+        sel.disabled = false;
+        meds.forEach(m => {
+          const opt = document.createElement('option');
+          opt.value = m.medId;
+          opt.text = `${m.medName} (${m.medId})`;
+          sel.appendChild(opt);
+        });
+      }
+    }
+
+    /* ===== Generic render function for each module to the display panel ===== */
+    function renderList(key) {
+      const container = document.getElementById('displayContent');
+      clearElement(container);
+      const arr = readStore(key);
+      if (!arr.length) {
+        container.innerHTML = '<p>No records found.</p>';
+        return;
+      }
+      // Build table
+      const table = document.createElement('table');
+      const thead = document.createElement('thead');
+      const headerRow = document.createElement('tr');
+      // First row headings depend on key
+      let headers = [];
+      if (key === KS.CUSTOMERS) headers = ['#','Cust ID','Name','Phone','Email','Actions'];
+      if (key === KS.MEDICINES) headers = ['#','Med ID','Name','Price/unit','Qty','Actions'];
+      if (key === KS.INVENTORY) headers = ['#','Inv ID','Medicine','Latest Stock','Actions'];
+      if (key === KS.PHARMACISTS) headers = ['#','Pharm ID','Name','Phone','Address','Actions'];
+
+      headers.forEach(h => { const th = document.createElement('th'); th.textContent = h; headerRow.appendChild(th); });
+      thead.appendChild(headerRow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement('tbody');
+
+      arr.forEach((item, idx) => {
+        const tr = document.createElement('tr');
+        const tdIndex = document.createElement('td'); tdIndex.textContent = idx+1; tr.appendChild(tdIndex);
+
+        if (key === KS.CUSTOMERS) {
+          tr.appendChild(td('custId', item.custId));
+          tr.appendChild(td('name', item.name));
+          tr.appendChild(td('phone', item.phone));
+          tr.appendChild(td('email', item.email));
+        }
+        if (key === KS.MEDICINES) {
+          tr.appendChild(td('medId', item.medId));
+          tr.appendChild(td('medName', item.medName));
+          tr.appendChild(td('price', item.price));
+          tr.appendChild(td('quantity', item.quantity));
+        }
+        if (key === KS.INVENTORY) {
+          tr.appendChild(td('invId', item.invId));
+          const meds = readStore(KS.MEDICINES);
+          const med = meds.find(m => m.medId === item.medId);
+          if (med) {
+            tr.appendChild(td('medicine', `${med.medName} (${med.medId})`));
+            tr.appendChild(td('quantity', med.quantity)); // latest stock
+          } else {
+            tr.appendChild(td('medicine', item.medId));
+            tr.appendChild(td('quantity', 'Not found'));
+          }
+        }
+        if (key === KS.PHARMACISTS) {
+          tr.appendChild(td('pharmId', item.pharmId));
+          tr.appendChild(td('name', item.name));
+          tr.appendChild(td('phone', item.phone));
+          tr.appendChild(td('address', item.address));
+        }
+
+        // Actions cell (delete)
+        const actionTd = document.createElement('td');
+        const delBtn = document.createElement('button');
+        delBtn.textContent = 'Delete';
+        delBtn.className = 'danger';
+        delBtn.addEventListener('click', () => {
+          if (confirm('Delete this record?')) {
+            deleteRecord(key, idx);
+            renderList(key);
+          }
+        });
+        actionTd.appendChild(delBtn);
+        tr.appendChild(actionTd);
+
+        tbody.appendChild(tr);
+      });
+
+      table.appendChild(tbody);
+      container.appendChild(table);
+
+      function td(cls, text) {
+        const td = document.createElement('td');
+        td.className = cls;
+        td.textContent = text ?? '';
+        return td;
+      }
+    }
+
+    function deleteRecord(key, index) {
+      const arr = readStore(key);
+      arr.splice(index,1);
+      writeStore(key, arr);
+      if (key === KS.MEDICINES) populateMedicineOptions();
+    }
+
+    /* ===== Module behavior: show form, save, show data, new entry ===== */
+
+    /* Customers */
+    (function customersModule(){
+      const start = document.getElementById('custStart');
+      const form = document.getElementById('customerForm');
+      const savedMsg = document.getElementById('custSaved');
+      const actions = document.getElementById('custActions');
+      const showBtn = document.getElementById('custShow');
+      const newBtn = document.getElementById('custNew');
+      const cancel = document.getElementById('custCancel');
+
+      start.addEventListener('click', ()=> { start.classList.add('hidden'); form.classList.remove('hidden'); });
+      cancel.addEventListener('click', ()=> { form.reset(); form.classList.add('hidden'); start.classList.remove('hidden'); });
+
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const obj = {
+          custId: document.getElementById('custId').value.trim(),
+          name: document.getElementById('custName').value.trim(),
+          phone: document.getElementById('custPhone').value.trim(),
+          email: document.getElementById('custEmail').value.trim()
+        };
+        const arr = readStore(KS.CUSTOMERS);
+        arr.push(obj);
+        writeStore(KS.CUSTOMERS, arr);
+        form.classList.add('hidden');
+        savedMsg.classList.remove('hidden');
+        actions.classList.remove('hidden');
+        setTimeout(()=> savedMsg.classList.add('hidden'), 1400);
+      });
+
+      showBtn.addEventListener('click', ()=> { renderList(KS.CUSTOMERS); });
+      newBtn.addEventListener('click', ()=> {
+        form.reset();
+        actions.classList.add('hidden');
+        form.classList.remove('hidden');
+      });
+    })();
+
+    /* Medicines */
+    (function medicinesModule(){
+      const start = document.getElementById('medStart');
+      const form = document.getElementById('medicineForm');
+      const savedMsg = document.getElementById('medSaved');
+      const actions = document.getElementById('medActions');
+      const showBtn = document.getElementById('medShow');
+      const newBtn = document.getElementById('medNew');
+      const cancel = document.getElementById('medCancel');
+
+      start.addEventListener('click', ()=> { start.classList.add('hidden'); form.classList.remove('hidden'); });
+      cancel.addEventListener('click', ()=> { form.reset(); form.classList.add('hidden'); start.classList.remove('hidden'); });
+
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const obj = {
+          medId: document.getElementById('medId').value.trim(),
+          medName: document.getElementById('medName').value.trim(),
+          price: parseFloat(document.getElementById('medPrice').value) || 0,
+          quantity: parseInt(document.getElementById('medQuantity').value) || 0
+        };
+        const arr = readStore(KS.MEDICINES);
+        arr.push(obj);
+        writeStore(KS.MEDICINES, arr);
+        populateMedicineOptions();
+        form.classList.add('hidden');
+        savedMsg.classList.remove('hidden');
+        actions.classList.remove('hidden');
+        setTimeout(()=> savedMsg.classList.add('hidden'), 1400);
+      });
+
+      showBtn.addEventListener('click', ()=> { renderList(KS.MEDICINES); });
+      newBtn.addEventListener('click', ()=> {
+        form.reset();
+        actions.classList.add('hidden');
+        form.classList.remove('hidden');
+      });
+    })();
+
+    /* Inventory */
+    (function inventoryModule(){
+      const start = document.getElementById('invStart');
+      const form = document.getElementById('inventoryForm');
+      const savedMsg = document.getElementById('invSaved');
+      const actions = document.getElementById('invActions');
+      const showBtn = document.getElementById('invShow');
+      const newBtn = document.getElementById('invNew');
+      const cancel = document.getElementById('invCancel');
+
+      start.addEventListener('click', ()=> { start.classList.add('hidden'); form.classList.remove('hidden'); populateMedicineOptions(); });
+      cancel.addEventListener('click', ()=> { form.reset(); form.classList.add('hidden'); start.classList.remove('hidden'); });
+
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const invId = document.getElementById('invId').value.trim();
+        const medId = document.getElementById('invMedicine').value;
+        const qty = parseInt(document.getElementById('invQuantity').value) || 0;
+
+        // Save inventory log
+        const obj = { invId, medId, quantity: qty };
+        const arr = readStore(KS.INVENTORY);
+        arr.push(obj);
+        writeStore(KS.INVENTORY, arr);
+
+        // Update medicine stock
+        const meds = readStore(KS.MEDICINES);
+        const med = meds.find(m => m.medId === medId);
+        if (med) {
+          med.quantity = med.quantity - qty; // reduce stock
+          if (med.quantity < 0) med.quantity = 0;
+          writeStore(KS.MEDICINES, meds);
+        }
+
+        form.classList.add('hidden');
+        savedMsg.classList.remove('hidden');
+        actions.classList.remove('hidden');
+        setTimeout(()=> savedMsg.classList.add('hidden'), 1400);
+      });
+
+      showBtn.addEventListener('click', ()=> { renderList(KS.INVENTORY); });
+      newBtn.addEventListener('click', ()=> {
+        form.reset();
+        actions.classList.add('hidden');
+        form.classList.remove('hidden');
+        populateMedicineOptions();
+      });
+    })();
+
+    /* Pharmacists */
+    (function pharmModule(){
+      const start = document.getElementById('pharmStart');
+      const form = document.getElementById('pharmacistForm');
+      const savedMsg = document.getElementById('pharmSaved');
+      const actions = document.getElementById('pharmActions');
+      const showBtn = document.getElementById('pharmShow');
+      const newBtn = document.getElementById('pharmNew');
+      const cancel = document.getElementById('pharmCancel');
+
+      start.addEventListener('click', ()=> { start.classList.add('hidden'); form.classList.remove('hidden'); });
+      cancel.addEventListener('click', ()=> { form.reset(); form.classList.add('hidden'); start.classList.remove('hidden'); });
+
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const obj = {
+          pharmId: document.getElementById('pharmId').value.trim(),
+          name: document.getElementById('pharmName').value.trim(),
+          phone: document.getElementById('pharmPhone').value.trim(),
+          address: document.getElementById('pharmAddress').value.trim()
+        };
+        const arr = readStore(KS.PHARMACISTS);
+        arr.push(obj);
+        writeStore(KS.PHARMACISTS, arr);
+        form.classList.add('hidden');
+        savedMsg.classList.remove('hidden');
+        actions.classList.remove('hidden');
+        setTimeout(()=> savedMsg.classList.add('hidden'), 1400);
+      });
+
+      showBtn.addEventListener('click', ()=> { renderList(KS.PHARMACISTS); });
+      newBtn.addEventListener('click', ()=> {
+        form.reset();
+        actions.classList.add('hidden');
+        form.classList.remove('hidden');
+      });
+    })();
+
+  </script>
+
+
+</body></html>
